@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Damini weds Nachiket | 11 February 2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Great Vibes, EB Garamond & Noto Serif Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              DEFAULT: '#FAF3E0',
+              light: '#FDF8EE',
+            },
+            gold: {
+              DEFAULT: '#C5A059',
+              bright: '#D4AF37',
+              soft: '#EBD399',
+            },
+            maroon: {
+              DEFAULT: '#6B1D24',
+              dark: '#4A0E17',
+            },
+            rust: {
+              DEFAULT: '#9E3A26',
+            },
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            body: ['"EB Garamond"', 'Georgia', 'serif'],
+            hindi: ['"Noto Serif Devanagari"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --cream: #FAF3E0;
+      --cream-light: #FDF8EE;
+      --gold: #C5A059;
+      --gold-bright: #D4AF37;
+      --maroon: #6B1D24;
+      --maroon-dark: #4A0E17;
+      --rust: #9E3A26;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--cream);
+      color: var(--maroon-dark);
+      font-family: 'EB Garamond', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Maharashtrian heritage cream pattern */
+    .bg-palace-cream {
+      background-color: #FAF3E0;
+      background-image:
+        radial-gradient(circle at 24px 24px, rgba(197, 160, 89, 0.14) 2px, transparent 0),
+        radial-gradient(circle at 72px 72px, rgba(107, 29, 36, 0.045) 2px, transparent 0);
+      background-size: 96px 96px;
+    }
+
+    /* Royal maroon palace gradient */
+    .bg-palace-maroon {
+      background-color: #6B1D24;
+      background-image:
+        radial-gradient(circle at 20px 20px, rgba(212, 175, 55, 0.09) 1.5px, transparent 0),
+        linear-gradient(155deg, #6B1D24 0%, #521319 52%, #4A0E17 100%);
+      background-size: 40px 40px, 100% 100%;
+    }
+
+    /* Double gold ornate border for light cards */
+    .ornate-card {
+      border: 1.5px solid #C5A059;
+      box-shadow:
+        inset 0 0 0 4px #FDF8EE,
+        inset 0 0 0 5.5px rgba(197, 160, 89, 0.55),
+        0 18px 36px -14px rgba(74, 14, 23, 0.16);
+    }
+
+    /* Double gold ornate border for dark cards */
+    .ornate-card-dark {
+      border: 1.5px solid #D4AF37;
+      box-shadow:
+        inset 0 0 0 4px #4A0E17,
+        inset 0 0 0 5.5px rgba(212, 175, 55, 0.55),
+        0 18px 40px -14px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Gold foil gradient text */
+    .text-gold-foil {
+      background: linear-gradient(135deg, #F6E2A6 0%, #D4AF37 40%, #C5A059 72%, #F6E2A6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Falling petals canvas overlay (never blocks clicks/scroll) */
+    #petalsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Gentle scroll-linked parallax for hero medallion and arch */
+    .parallax-smooth {
+      transition: transform 0.12s ease-out;
+      will-change: transform;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-palace-cream text-maroon-dark antialiased selection:bg-gold/30 selection:text-maroon-dark">
+
+  <!-- Falling Marigold & Rose Petals Canvas -->
+  <canvas id="petalsCanvas" aria-hidden="true"></canvas>
+
+  <!-- Petals Toggle Button -->
+  <button
+    id="togglePetalsBtn"
+    type="button"
+    aria-label="Pause or resume falling petals"
+    class="fixed top-4 right-4 z-50 flex items-center gap-2 rounded-full border border-gold-bright/80 bg-maroon-dark/95 px-3.5 py-2 text-xs font-display tracking-wider text-cream-light shadow-xl backdrop-blur-sm transition hover:bg-maroon active:scale-95"
+  >
+    <span class="text-sm text-gold-bright">✿</span>
+    <span id="petalLabel">Petals: On</span>
+  </button>
+
+  <!-- Floating Bottom Quick Navigation -->
+  <nav
+    aria-label="Quick navigation"
+    class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 flex items-center gap-1 rounded-full border border-gold-bright/70 bg-maroon-dark/95 px-2 py-1.5 shadow-2xl backdrop-blur-md"
+  >
+    <a href="#blessing" class="rounded-full px-3 py-1.5 text-[11px] sm:text-xs font-display uppercase tracking-widest text-cream-light/90 transition hover:bg-gold/20 hover:text-gold-bright">Blessing</a>
+    <a href="#wedding" class="rounded-full px-3 py-1.5 text-[11px] sm:text-xs font-display uppercase tracking-widest text-cream-light/90 transition hover:bg-gold/20 hover:text-gold-bright">Wedding</a>
+    <a href="#venue" class="rounded-full px-3 py-1.5 text-[11px] sm:text-xs font-display uppercase tracking-widest text-cream-light/90 transition hover:bg-gold/20 hover:text-gold-bright">Venue</a>
+    <a href="#rsvp" class="rounded-full bg-gold px-3.5 py-1.5 text-[11px] sm:text-xs font-display font-semibold uppercase tracking-widest text-maroon-dark transition hover:bg-gold-bright">RSVP</a>
+  </nav>
+
+  <!-- =========================================================
+       SECTION 1: FULL-SCREEN PALACE HERO
+       (All content immediately visible on load with gentle parallax)
+       ========================================================= -->
+  <header
+    id="hero"
+    class="relative min-h-screen w-full bg-palace-maroon text-cream-light flex flex-col items-center justify-center overflow-hidden px-4 py-16"
+  >
+    <!-- Ornate Maharashtrian Palace Arch Background SVG -->
+    <svg
+      id="heroArch"
+      viewBox="0 0 800 900"
+      class="parallax-smooth pointer-events-none absolute inset-0 h-full w-full opacity-30"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="archGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F6E2A6" />
+          <stop offset="50%" stop-color="#C5A059" />
+          <stop offset="100%" stop-color="#D4AF37" />
+        </linearGradient>
+      </defs>
+      <!-- Outer Scalloped Arch -->
+      <path
+        d="M70 900 V360 Q70 215 215 175 Q318 145 400 65 Q482 145 585 175 Q730 215 730 360 V900"
+        fill="none"
+        stroke="url(#archGold)"
+        stroke-width="3"
+      />
+      <!-- Inner Dotted Arch -->
+      <path
+        d="M104 900 V375 Q104 242 238 202 Q335 172 400 100 Q465 172 562 202 Q696 242 696 375 V900"
+        fill="none"
+        stroke="url(#archGold)"
+        stroke-width="1.5"
+        stroke-dasharray="6 6"
+      />
+      <!-- Palace Pillars -->
+      <rect x="54" y="360" width="32" height="540" fill="none" stroke="url(#archGold)" stroke-width="1.5" />
+      <rect x="714" y="360" width="32" height="540" fill="none" stroke="url(#archGold)" stroke-width="1.5" />
+    </svg>
+
+    <!-- Main Hero Content -->
+    <div id="heroContent" class="parallax-smooth relative z-10 mx-auto max-w-2xl text-center">
+      <!-- Top Lotus Ornament SVG -->
+      <svg viewBox="0 0 120 36" class="mx-auto mb-3 h-9 w-28 text-gold-bright" fill="none" aria-hidden="true">
+        <path d="M6 18 H40 M80 18 H114" stroke="currentColor" stroke-width="1.4" opacity="0.7" stroke-linecap="round" />
+        <path d="M60 4 C66 12, 66 20, 60 28 C54 20, 54 12, 60 4 Z" fill="currentColor" opacity="0.9" />
+        <path d="M60 28 C50 26, 44 18, 46 10 C52 14, 57 20, 60 28 Z" fill="currentColor" opacity="0.65" />
+        <path d="M60 28 C70 26, 76 18, 74 10 C68 14, 63 20, 60 28 Z" fill="currentColor" opacity="0.65" />
+      </svg>
+
+      <p class="font-display text-xs sm:text-sm uppercase tracking-[0.35em] text-gold-soft mb-2">
+        Wedding Invitation
+      </p>
+
+      <!-- Couple Monogram Medallion -->
+      <div class="float-slow mx-auto my-5 flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-full border-2 border-gold-bright bg-maroon-dark/90 shadow-2xl">
+        <div class="flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-full border border-gold/60">
+          <span class="font-display text-2xl sm:text-3xl font-semibold tracking-wider text-gold-foil">
+            D &amp; N
+          </span>
+        </div>
+      </div>
+
+      <!-- Couple Names -->
+      <h1 class="font-script text-6xl sm:text-7xl md:text-8xl text-gold-foil leading-tight drop-shadow">
+        Damini
+      </h1>
+      <p class="font-display text-sm sm:text-base italic tracking-[0.35em] text-cream-light/90 -my-1">
+        weds
+      </p>
+      <h2 class="font-script text-6xl sm:text-7xl md:text-8xl text-gold-foil leading-tight drop-shadow">
+        Nachiket
+      </h2>
+
+      <!-- Gold Divider -->
+      <div class="mx-auto my-5 h-[1px] w-44 bg-gradient-to-r from-transparent via-gold-bright to-transparent"></div>
+
+      <!-- Date, Muhurat & Venue -->
+      <p class="font-display text-lg sm:text-xl font-semibold tracking-wide text-cream-light">
+        Thursday, 11 February 2027
+      </p>
+      <p class="mt-1.5 font-body text-lg sm:text-xl text-gold-soft">
+        Muhurat: <strong class="font-semibold text-cream-light">12:48 PM</strong>
+      </p>
+      <p class="mt-1 font-body text-base sm:text-lg italic text-cream-light/90">
+        The Jay Palace, Kolhapur
+      </p>
+
+      <!-- Scroll Cue -->
+      <a
+        href="#blessing"
+        class="mt-8 inline-flex flex-col items-center gap-1.5 text-gold-soft transition hover:text-gold-bright"
+      >
+        <span class="font-display text-[11px] uppercase tracking-[0.3em]">Scroll Down</span>
+        <svg class="h-5 w-5 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SECTION 2: SHRI GANESH BLESSING (HINDI)
+       ========================================================= -->
+  <section id="blessing" class="px-4 sm:px-6 pt-16 pb-10">
+    <div class="mx-auto max-w-2xl rounded-2xl bg-cream-light p-8 sm:p-12 ornate-card text-center">
+      <!-- Minimal Ganesh Motif SVG -->
+      <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-gold bg-cream shadow-inner">
+        <svg viewBox="0 0 64 64" class="h-11 w-11 text-maroon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="32" cy="12" r="3" fill="#C5A059" stroke="none" />
+          <path d="M20 26 C13 20, 11 31, 18 37" />
+          <path d="M44 26 C51 20, 53 31, 46 37" />
+          <path d="M23 22 C23 14, 41 14, 41 22 C41 30, 32 30, 32 39 C32 46, 39 47, 38 52 C37 55, 31 54, 30 51" />
+          <path d="M26 24 H38" stroke="#C5A059" stroke-width="2.2" />
+        </svg>
+      </div>
+
+      <p class="font-hindi text-xl sm:text-2xl font-bold text-maroon tracking-wide">
+        ॥ श्री गणेशाय नमः ॥
+      </p>
+
+      <div class="mx-auto my-5 h-[1px] w-20 bg-gold"></div>
+
+      <p class="font-hindi text-lg sm:text-xl leading-relaxed text-maroon-dark">
+        वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br />
+        निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3: FORMAL INVITATION (PARENTS IN BOLD)
+       ========================================================= -->
+  <section id="invitation" class="px-4 sm:px-6 py-10">
+    <div class="mx-auto max-w-3xl rounded-2xl bg-cream-light p-8 sm:p-12 ornate-card text-center">
+      <p class="font-display text-xs uppercase tracking-[0.35em] text-rust mb-4">
+        With The Blessings Of Our Elders
+      </p>
+
+      <p class="font-body text-lg sm:text-xl text-maroon-dark leading-relaxed mb-6">
+        We cordially invite you and your family to grace the auspicious wedding ceremony of
+      </p>
+
+      <!-- Bride -->
+      <div class="my-6">
+        <h3 class="font-script text-5xl sm:text-6xl text-maroon leading-none mb-2">
+          Damini
+        </h3>
+        <p class="font-body text-base sm:text-lg text-maroon-dark">
+          Daughter of
+          <strong class="font-bold text-maroon">Mrs. Snehlata Santosh jere Pujari</strong>
+          and
+          <strong class="font-bold text-maroon">Mr. Santosh vasudev jere Pujari</strong>
+        </p>
+      </div>
+
+      <!-- Divider -->
+      <div class="my-5 flex items-center justify-center gap-4">
+        <span class="h-[1px] w-14 bg-gold"></span>
+        <span class="font-display text-sm italic tracking-widest text-rust uppercase">weds</span>
+        <span class="h-[1px] w-14 bg-gold"></span>
+      </div>
+
+      <!-- Groom -->
+      <div class="my-6">
+        <h3 class="font-script text-5xl sm:text-6xl text-maroon leading-none mb-2">
+          Nachiket
+        </h3>
+        <p class="font-body text-base sm:text-lg text-maroon-dark">
+          Son of
+          <strong class="font-bold text-maroon">Shrimati. Girija Narayan Dharmadhikari</strong>
+          and
+          <strong class="font-bold text-maroon">Late Mr. Narayan vasudev Dharmadhikari</strong>
+        </p>
+      </div>
+
+      <div class="mx-auto mt-8 pt-6 border-t border-gold/40 max-w-md">
+        <p class="font-display text-sm sm:text-base font-semibold tracking-wider text-maroon">
+          Thursday, 11 February 2027
+        </p>
+        <p class="mt-1 font-body text-base sm:text-lg text-rust">
+          Muhurat: <strong>12:48 PM</strong>
+        </p>
+        <p class="mt-1 font-body text-base sm:text-lg italic text-maroon-dark">
+          The Jay Palace, Kolhapur
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 4: LIVE COUNTDOWN (11 FEB 2027, 12:48 PM IST)
+       ========================================================= -->
+  <section id="countdown" class="px-4 sm:px-6 py-12">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="font-display text-xs uppercase tracking-[0.35em] text-rust mb-2">
+        Counting Down To The Muhurat
+      </p>
+      <h2 class="font-display text-2xl sm:text-3xl font-semibold text-maroon mb-2">
+        Thursday, 11 February 2027
+      </h2>
+      <p class="font-body text-base sm:text-lg text-rust mb-8">
+        12:48 PM IST
+      </p>
+
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-5">
+        <div class="rounded-xl bg-cream-light p-3 sm:p-5 ornate-card">
+          <div id="cd-days" class="font-display text-2xl sm:text-4xl font-bold text-maroon">00</div>
+          <div class="mt-1 font-display text-[10px] sm:text-xs uppercase tracking-widest text-rust">Days</div>
+        </div>
+        <div class="rounded-xl bg-cream-light p-3 sm:p-5 ornate-card">
+          <div id="cd-hours" class="font-display text-2xl sm:text-4xl font-bold text-maroon">00</div>
+          <div class="mt-1 font-display text-[10px] sm:text-xs uppercase tracking-widest text-rust">Hours</div>
+        </div>
+        <div class="rounded-xl bg-cream-light p-3 sm:p-5 ornate-card">
+          <div id="cd-minutes" class="font-display text-2xl sm:text-4xl font-bold text-maroon">00</div>
+          <div class="mt-1 font-display text-[10px] sm:text-xs uppercase tracking-widest text-rust">Minutes</div>
+        </div>
+        <div class="rounded-xl bg-cream-light p-3 sm:p-5 ornate-card">
+          <div id="cd-seconds" class="font-display text-2xl sm:text-4xl font-bold text-maroon">00</div>
+          <div class="mt-1 font-display text-[10px] sm:text-xs uppercase tracking-widest text-rust">Seconds</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 5: SINGLE EVENT CARD — WEDDING CEREMONY ONLY
+       ========================================================= -->
+  <section id="wedding" class="px-4 sm:px-6 py-12">
+    <div class="mx-auto max-w-2xl">
+      <div class="text-center mb-8">
+        <p class="font-display text-xs uppercase tracking-[0.35em] text-rust mb-2">
+          Wedding Schedule
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-maroon">
+          The Ceremony
+        </h2>
+        <div class="mx-auto mt-3 h-[1px] w-24 bg-gold"></div>
+      </div>
+
+      <article class="rounded-2xl bg-cream-light p-8 sm:p-10 ornate-card text-center">
+        <!-- Illustrated Mandap & Garland SVG -->
+        <div class="mx-auto mb-5 flex h-24 w-24 items-center justify-center rounded-full border border-gold bg-cream shadow-md">
+          <svg viewBox="0 0 80 80" class="h-16 w-16" aria-hidden="true">
+            <circle cx="40" cy="40" r="34" fill="#C5A059" opacity="0.14" />
+            <!-- Mandap Arch -->
+            <path d="M14 34 Q40 12 66 34" fill="none" stroke="#6B1D24" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="40" cy="18" r="3.5" fill="#D4AF37" />
+            <!-- Pillars -->
+            <path d="M20 34 V62 M60 34 V62 M12 62 H68" stroke="#9E3A26" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Garlands -->
+            <path d="M20 36 Q40 50 60 36" fill="none" stroke="#C5A059" stroke-width="2" stroke-dasharray="3 3" />
+            <path d="M26 54 Q40 42 54 54" fill="none" stroke="#6B1D24" stroke-width="2" />
+          </svg>
+        </div>
+
+        <h3 class="font-script text-5xl sm:text-6xl text-maroon leading-none mb-5">
+          Wedding Ceremony
+        </h3>
+
+        <div class="space-y-3 border-t border-gold/40 pt-5 font-body text-lg text-maroon-dark">
+          <p>
+            <strong class="font-display text-xs uppercase tracking-wider text-maroon">Date:</strong>
+            Thursday, 11 February 2027
+          </p>
+          <p>
+            <strong class="font-display text-xs uppercase tracking-wider text-maroon">Muhurat:</strong>
+            12:48 PM
+          </p>
+          <p>
+            <strong class="font-display text-xs uppercase tracking-wider text-maroon">Venue:</strong>
+            The Jay Palace, Kolhapur
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 6: VENUE & HOME ADDRESS
+       ========================================================= -->
+  <section id="venue" class="px-4 sm:px-6 py-12">
+    <div class="mx-auto max-w-5xl">
+      <div class="text-center mb-10">
+        <p class="font-display text-xs uppercase tracking-[0.35em] text-rust mb-2">
+          Locations
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-maroon">
+          Venue &amp; Home Address
+        </h2>
+        <div class="mx-auto mt-3 h-[1px] w-24 bg-gold"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Wedding Venue Card -->
+        <div class="rounded-2xl bg-cream-light p-7 sm:p-10 ornate-card text-center flex flex-col justify-between">
+          <div>
+            <p class="font-display text-xs uppercase tracking-[0.28em] text-rust mb-2">
+              Wedding Venue
+            </p>
+            <h3 class="font-display text-2xl sm:text-3xl font-semibold text-maroon">
+              The Jay Palace
+            </h3>
+            <div class="mx-auto my-4 h-[1px] w-16 bg-gold"></div>
+            <p class="font-body text-lg text-maroon-dark">
+              Kolhapur, Maharashtra,<br />
+              India
+            </p>
+          </div>
+
+          <div class="mt-8">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=The+Jay+Palace,+Kolhapur"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-maroon px-6 py-3 font-display text-xs font-semibold uppercase tracking-widest text-gold-bright shadow-lg transition hover:bg-maroon-dark active:scale-95"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Get Directions
+            </a>
+          </div>
+        </div>
+
+        <!-- Home Address Card -->
+        <div class="rounded-2xl bg-cream-light p-7 sm:p-10 ornate-card text-center flex flex-col justify-between">
+          <div>
+            <p class="font-display text-xs uppercase tracking-[0.28em] text-rust mb-2">
+              Home Address
+            </p>
+            <h3 class="font-display text-2xl sm:text-3xl font-semibold text-maroon">
+              Shriram
+            </h3>
+            <div class="mx-auto my-4 h-[1px] w-16 bg-gold"></div>
+            <p class="font-body text-lg text-maroon-dark">
+              Shriram H. No. 50, Madhali Galli,<br />
+              Nrusinhwadi &ndash; 416104
+            </p>
+          </div>
+
+          <div class="mt-8">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Nrusinhwadi+416104"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-maroon px-6 py-3 font-display text-xs font-semibold uppercase tracking-widest text-gold-bright shadow-lg transition hover:bg-maroon-dark active:scale-95"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Get Directions
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 7: WHATSAPP RSVP FORM (GUEST COUNT EMPTY BY DEFAULT)
+       ========================================================= -->
+  <section id="rsvp" class="px-4 sm:px-6 pt-12 pb-16">
+    <div class="mx-auto max-w-2xl rounded-2xl bg-palace-maroon p-7 sm:p-10 ornate-card-dark text-cream-light">
+      <div class="text-center mb-8">
+        <p class="font-display text-xs uppercase tracking-[0.35em] text-gold-bright mb-2">
+          Kindly Respond
+        </p>
+        <h2 class="font-script text-5xl sm:text-6xl text-gold-foil leading-none">
+          RSVP
+        </h2>
+        <p class="mt-3 font-body text-base italic text-cream-light/85">
+          Confirm your presence via WhatsApp
+        </p>
+      </div>
+
+      <form id="rsvpForm" class="space-y-5">
+        <div>
+          <label for="guestName" class="block font-display text-xs uppercase tracking-widest text-gold-soft mb-1.5">
+            Name *
+          </label>
+          <input
+            id="guestName"
+            type="text"
+            required
+            placeholder="Enter your full name"
+            class="w-full rounded-lg border border-gold/50 bg-maroon-dark/80 px-4 py-3 font-body text-base text-cream-light placeholder:text-cream-light/40 focus:border-gold-bright focus:outline-none focus:ring-1 focus:ring-gold-bright"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="attendance" class="block font-display text-xs uppercase tracking-widest text-gold-soft mb-1.5">
+              Attendance *
+            </label>
+            <select
+              id="attendance"
+              class="w-full rounded-lg border border-gold/50 bg-maroon-dark/80 px-4 py-3 font-body text-base text-cream-light focus:border-gold-bright focus:outline-none focus:ring-1 focus:ring-gold-bright"
+            >
+              <option value="Attending">Attending</option>
+              <option value="Unable to Attend">Unable to Attend</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="guestCount" class="block font-display text-xs uppercase tracking-widest text-gold-soft mb-1.5">
+              Number of Guests
+            </label>
+            <input
+              id="guestCount"
+              type="number"
+              min="0"
+              placeholder="Enter 0 if not attending"
+              class="w-full rounded-lg border border-gold/50 bg-maroon-dark/80 px-4 py-3 font-body text-base text-cream-light placeholder:text-cream-light/40 focus:border-gold-bright focus:outline-none focus:ring-1 focus:ring-gold-bright"
+            />
+            <p class="mt-1 font-body text-xs text-gold-soft/80">
+              Enter 0 if not attending
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <label for="guestMessage" class="block font-display text-xs uppercase tracking-widest text-gold-soft mb-1.5">
+            Optional Message
+          </label>
+          <textarea
+            id="guestMessage"
+            rows="3"
+            placeholder="Share your blessings and wishes for Damini &amp; Nachiket..."
+            class="w-full rounded-lg border border-gold/50 bg-maroon-dark/80 px-4 py-3 font-body text-base text-cream-light placeholder:text-cream-light/40 focus:border-gold-bright focus:outline-none focus:ring-1 focus:ring-gold-bright"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-full bg-gradient-to-r from-gold via-gold-bright to-gold py-3.5 font-display text-xs sm:text-sm font-bold uppercase tracking-widest text-maroon-dark shadow-lg transition hover:brightness-110 active:scale-[0.98]"
+        >
+          Send RSVP via WhatsApp
+        </button>
+
+        <div
+          id="rsvpConfirmation"
+          class="hidden rounded-xl border border-gold/60 bg-maroon-dark/90 p-4 text-center font-body text-base text-gold-soft"
+        >
+          Thank you! Opening WhatsApp with your RSVP message...
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="border-t-2 border-gold bg-cream-light px-4 pt-8 pb-24 text-center">
+    <p class="font-script text-3xl sm:text-4xl text-maroon">
+      With love &amp; blessings &mdash; Damini &amp; Nachiket
+    </p>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: PARALLAX, COUNTDOWN, WHATSAPP RSVP & PETALS
+       ========================================================= -->
+  <script>
+    (function () {
+      /* 1. GENTLE SCROLL PARALLAX FOR HERO ARCH & CONTENT */
+      var heroArch = document.getElementById('heroArch');
+      var heroContent = document.getElementById('heroContent');
+
+      function updateParallax() {
+        var scrollY = window.scrollY || window.pageYOffset || 0;
+        if (scrollY < window.innerHeight * 1.2) {
+          if (heroArch) {
+            heroArch.style.transform = 'translateY(' + (scrollY * 0.15) + 'px)';
+          }
+          if (heroContent) {
+            heroContent.style.transform = 'translateY(' + (scrollY * 0.08) + 'px)';
+          }
+        }
+      }
+
+      window.addEventListener('scroll', updateParallax, { passive: true });
+      updateParallax();
+
+      /* 2. LIVE COUNTDOWN TO THURSDAY, 11 FEBRUARY 2027 AT 12:48 PM IST */
+      var weddingTime = new Date('2027-02-11T12:48:00+05:30').getTime();
+      var cdDays = document.getElementById('cd-days');
+      var cdHours = document.getElementById('cd-hours');
+      var cdMinutes = document.getElementById('cd-minutes');
+      var cdSeconds = document.getElementById('cd-seconds');
+
+      function updateCountdown() {
+        var now = Date.now();
+        var diff = Math.max(weddingTime - now, 0);
+
+        var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        var minutes = Math.floor((diff / (1000 * 60)) % 60);
+        var seconds = Math.floor((diff / 1000) % 60);
+
+        if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
+        if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
+        if (cdMinutes) cdMinutes.textContent = String(minutes).padStart(2, '0');
+        if (cdSeconds) cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* 3. WHATSAPP RSVP FORM */
+      var rsvpForm = document.getElementById('rsvpForm');
+      var rsvpConfirmation = document.getElementById('rsvpConfirmation');
+      var attendanceSelect = document.getElementById('attendance');
+      var guestCountInput = document.getElementById('guestCount');
+
+      if (attendanceSelect && guestCountInput) {
+        attendanceSelect.addEventListener('change', function () {
+          if (attendanceSelect.value === 'Unable to Attend') {
+            guestCountInput.value = '0';
+          } else if (guestCountInput.value === '0') {
+            guestCountInput.value = '';
+          }
+        });
+
+        guestCountInput.addEventListener('input', function () {
+          var val = guestCountInput.value.trim();
+          if (val === '0') {
+            attendanceSelect.value = 'Unable to Attend';
+          } else if (val !== '' && Number(val) >= 1) {
+            attendanceSelect.value = 'Attending';
+          }
+        });
+      }
+
+      if (rsvpForm) {
+        rsvpForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          var name = document.getElementById('guestName').value.trim();
+          var attendance = document.getElementById('attendance').value;
+          var guestCount = document.getElementById('guestCount').value.trim();
+          var message = document.getElementById('guestMessage').value.trim();
+
+          var isNotAttending = guestCount === '0' || attendance === 'Unable to Attend';
+          var finalAttendance = isNotAttending ? 'Unable to Attend' : 'Attending';
+
+          var lines = [
+            'RSVP — Damini weds Nachiket',
+            'Name: ' + name,
+            'Attendance: ' + finalAttendance
+          ];
+
+          if (isNotAttending) {
+            lines.push('Guests: 0');
+          } else if (guestCount) {
+            lines.push('Number of Guests: ' + guestCount);
+          }
+
+          if (message) {
+            lines.push('Message: ' + message);
+          }
+
+          var whatsappUrl = 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
+          if (rsvpConfirmation) {
+            rsvpConfirmation.classList.remove('hidden');
+          }
+          window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      /* 4. LIGHTWEIGHT FALLING MARIGOLD & ROSE PETALS */
+      var canvas = document.getElementById('petalsCanvas');
+      var toggleBtn = document.getElementById('togglePetalsBtn');
+      var petalLabel = document.getElementById('petalLabel');
+
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var petalsActive = true;
+        var width = 0;
+        var height = 0;
+        var petalColors = ['#F59E0B', '#D97706', '#C5A059', '#9E3A26', '#9F1239'];
+        var petals = [];
+
+        function resizeCanvas() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }
+
+        function createPetal() {
+          return {
+            x: Math.random() * width,
+            y: Math.random() * -height,
+            size: 5 + Math.random() * 5,
+            speedY: 0.6 + Math.random() * 0.9,
+            speedX: (Math.random() - 0.5) * 0.45,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.025,
+            color: petalColors[Math.floor(Math.random() * petalColors.length)],
+            opacity: 0.45 + Math.random() * 0.35
+          };
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        for (var i = 0; i < 22; i++) {
+          petals.push(createPetal());
+        }
+
+        function animatePetals() {
+          ctx.clearRect(0, 0, width, height);
+
+          if (petalsActive) {
+            for (var j = 0; j < petals.length; j++) {
+              var p = petals[j];
+              p.y += p.speedY;
+              p.x += p.speedX + Math.sin(p.angle) * 0.3;
+              p.angle += p.spin;
+
+              if (p.y > height + 20) {
+                p.y = -20;
+                p.x = Math.random() * width;
+              }
+
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.angle);
+              ctx.globalAlpha = p.opacity;
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+
+          requestAnimationFrame(animatePetals);
+        }
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            petalsActive = !petalsActive;
+            if (petalLabel) {
+              petalLabel.textContent = petalsActive ? 'Petals: On' : 'Petals: Off';
+            }
+            if (!petalsActive) {
+              ctx.clearRect(0, 0, width, height);
+            }
+          });
+        }
+
+        requestAnimationFrame(animatePetals);
+      }
+    })();
+  </script>
+</body>
+</html>
